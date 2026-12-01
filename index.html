@@ -14,7 +14,6 @@
 button:disabled{opacity:.55;cursor:wait}.toolbar{display:flex;flex-wrap:wrap;gap:7px}.sidehead h2{font-size:.96rem}.details dl{font-size:.79rem}.details dd{white-space:nowrap}
 dialog{width:min(850px,calc(100% - 24px));max-height:90vh;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:18px}dialog::backdrop{background:#102f4380}.dialog-head{display:flex;justify-content:space-between;align-items:start;gap:12px}.plots{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:15px}.plot{border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}.plot h3{font-size:.95rem}.plot ol{list-style:none;padding:0;margin:8px 0 0}.plot li{margin:6px 0 9px}.plot-label{display:flex;justify-content:space-between;gap:8px;font-size:.82rem}.plot-label strong{white-space:nowrap}.plot .bar{height:7px;border-radius:3px;overflow:hidden}.plot .bar i{background:var(--teal)}.plot:nth-child(2) .bar i{background:#5876a0}
 @media(max-width:600px){.plots{grid-template-columns:1fr}.toolbar{width:100%}}
-.dashboard-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;border-bottom:1px solid var(--line);padding-bottom:8px}.dashboard-tabs button{padding:7px 10px;background:white;border:1px solid var(--line);border-radius:6px;cursor:pointer}.dashboard-tabs [aria-selected=true]{background:#e0f2ed;border-color:var(--teal);font-weight:700}.analysis-chart{display:block;width:100%;height:auto;margin-top:6px;overflow:visible}.analysis-chart text{fill:var(--muted);font:13px system-ui,sans-serif}.analysis-chart .gridline{stroke:#d8e4e9}.analysis-chart .axis{stroke:#7d97a5}.analysis-chart [role=button]{cursor:pointer}.analysis-chart circle:hover,.analysis-chart circle:focus{stroke:#142f43;stroke-width:3}.rank-comparison{display:grid;grid-template-columns:1fr minmax(230px,1fr);gap:12px;align-items:start}.rank-changes{max-height:380px;overflow:auto;padding:0;list-style:none;margin:4px 0}.rank-changes button{display:grid;grid-template-columns:1fr auto auto;gap:8px;width:100%;text-align:left;background:white;border:0;border-bottom:1px solid var(--line);padding:6px;cursor:pointer;font-size:.82rem}.rank-changes button:hover{background:#e0f2ed}.gain{color:#006a61}.loss{color:#9e4133}@media(max-width:600px){.rank-comparison{grid-template-columns:1fr}.rank-changes{max-height:220px}}
 </style>
 </head>
 <body>
@@ -46,22 +45,8 @@ dialog{width:min(850px,calc(100% - 24px));max-height:90vh;border:1px solid var(-
 <footer>Programa de las Naciones Unidas para el Desarrollo (PNUD) · Censo 2023<br>Desarrollado por: <strong>Raúl Víquez</strong></footer>
 <dialog id="dashboard" aria-labelledby="dashboardTitle">
 <div class="dialog-head"><div><h2 id="dashboardTitle">Dashboard</h2><p class="note" id="dashboardNote"></p></div><form method="dialog"><button class="action">Cerrar</button></form></div>
-<div class="dashboard-tabs" role="tablist" aria-label="Análisis del Dashboard">
-<button type="button" role="tab" id="tab-summary" aria-controls="panel-summary" aria-selected="true">Resumen</button>
-<button type="button" role="tab" id="tab-scatter" aria-controls="panel-scatter" aria-selected="false" tabindex="-1">IDH y desigualdad</button>
-<button type="button" role="tab" id="tab-shifts" aria-controls="panel-shifts" aria-selected="false" tabindex="-1">Cambios de posición</button>
-</div>
-<section id="panel-summary" role="tabpanel" aria-labelledby="tab-summary"><div class="plots"><section class="plot"><h3>Primeros 10 territorios</h3><ol id="topChart"></ol></section>
+<div class="plots"><section class="plot"><h3>Primeros 10 territorios</h3><ol id="topChart"></ol></section>
 <section class="plot"><h3>Distribución de valores</h3><ol id="distributionChart"></ol></section></div>
-</section>
-<section id="panel-scatter" role="tabpanel" aria-labelledby="tab-scatter" hidden>
-<p class="note">Cada punto es una subcuenca. Selecciónalo para ubicarla en el mapa.</p>
-<div id="scatterChart"></div>
-</section>
-<section id="panel-shifts" role="tabpanel" aria-labelledby="tab-shifts" hidden>
-<p class="note">Puestos del Excel. El puesto 1 aparece arriba. El cambio positivo indica puestos ganados.</p>
-<div class="rank-comparison"><div id="slopeChart"></div><ol id="rankChanges" class="rank-changes" aria-label="Cambios de posición por subcuenca"></ol></div>
-</section>
 </dialog>
 </main>
 <script id="analysis-data" type="application/json">{"basin":[{"code":105,"name":"Río Coclé del Norte","values":{"IDH":0.617,"LOW_DESIGU":16.9,"IDG":1.091,"INCIDENCIA":38.7,"INTENSIDAD":48.1,"IPM":0.186}},{"code":109,"name":"Miguel de la Borda","values":{"IDH":0.533,"LOW_DESIGU":15.3,"IDG":1.038,"INCIDENCIA":73.1,"INTENSIDAD":52.1,"IPM":0.381}},{"code":111,"name":"Río Indio","values":{"IDH":0.573,"LOW_DESIGU":16,"IDG":1.064,"INCIDENCIA":49.1,"INTENSIDAD":47.5,"IPM":0.233}},{"code":115,"name":"Río Chagres","values":{"IDH":0.745,"LOW_DESIGU":12.2,"IDG":1.026,"INCIDENCIA":20.6,"INTENSIDAD":45.7,"IPM":0.094}}],"sub":[{"code":115,"name":"RÍO OBISPO","values":{"RANK_IDHD":1,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.8825856447219849,"ID_VIDA":0.7209224700927734,"IDH":0.8225828409194946,"IDHD":0.7624266743659973,"LOW_DESIGU":7.313083171844482,"RANK_IDH":1,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.06549693644046783,"ADKI_INGRES":0.1513911485671997}},{"code":115,"name":"RÍO CHILIBRILLO","values":{"RANK_IDHD":2,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.8049968481063843,"ID_VIDA":0.6824160814285278,"IDH":0.7832714915275574,"IDHD":0.7056677341461182,"LOW_DESIGU":9.907645225524902,"RANK_IDH":2,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.1386619657278061,"ADKI_INGRES":0.1614007949829102}},{"code":115,"name":"RÍO PAJA","values":{"RANK_IDHD":3,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.7813260555267334,"ID_VIDA":0.6560662388801575,"IDH":0.7654047608375549,"IDHD":0.6799206137657166,"LOW_DESIGU":11.16848945617676,"RANK_IDH":4,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.171068862080574,"ADKI_INGRES":0.1721465736627579}},{"code":115,"name":"LAGO MIRAFLORES","values":{"RANK_IDHD":4,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.7790641784667969,"ID_VIDA":0.6456955671310425,"IDH":0.7606149315834045,"IDHD":0.6784496903419495,"LOW_DESIGU":10.80247497558594,"RANK_IDH":5,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.1706251800060272,"ADKI_INGRES":0.1397660970687866}},{"code":115,"name":"RÍO CHILIBRE","values":{"RANK_IDHD":5,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.7629556655883789,"ID_VIDA":0.6283300518989563,"IDH":0.7485029697418213,"IDHD":0.6628434062004089,"LOW_DESIGU":11.44411849975586,"RANK_IDH":6,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.172730028629303,"ADKI_INGRES":0.1920340359210968}},{"code":115,"name":"RÍO AGUAS SUCIAS","values":{"RANK_IDHD":6,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.7721567153930664,"ID_VIDA":0.6118344068527222,"IDH":0.7448650598526001,"IDHD":0.6581007242202759,"LOW_DESIGU":11.64832973480225,"RANK_IDH":7,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.1821241974830627,"ADKI_INGRES":0.1798352748155594}},{"code":115,"name":"RÍO LIMÓN","values":{"RANK_IDHD":7,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.7633776068687439,"ID_VIDA":0.6124058961868286,"IDH":0.7422623634338379,"IDHD":0.6528387069702148,"LOW_DESIGU":12.04744625091553,"RANK_IDH":8,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.1868384778499603,"ADKI_INGRES":0.200975090265274}},{"code":115,"name":"RÍO LAS CASCADAS","values":{"RANK_IDHD":8,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.8080085515975952,"ID_VIDA":0.643589973449707,"IDH":0.7690824866294861,"IDHD":0.6473689079284668,"LOW_DESIGU":15.82581615447998,"RANK_IDH":3,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.3014621138572693,"ADKI_INGRES":0.145865797996521}},{"code":115,"name":"RÍO GATUNCILLO","values":{"RANK_IDHD":9,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.7555928230285645,"ID_VIDA":0.601616621017456,"IDH":0.7353606224060059,"IDHD":0.6418588161468506,"LOW_DESIGU":12.71509552001953,"RANK_IDH":11,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.2057709246873856,"ADKI_INGRES":0.1990912407636642}},{"code":115,"name":"RÍO PALENQUE I","values":{"RANK_IDHD":10,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.7587522864341736,"ID_VIDA":0.5910694003105164,"IDH":0.7320554852485657,"IDHD":0.6391182541847229,"LOW_DESIGU":12.69538116455078,"RANK_IDH":12,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.2016154080629349,"ADKI_INGRES":0.2113277316093445}},{"code":115,"name":"RÍO MOJA POLLO","values":{"RANK_IDHD":11,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.7440935373306274,"ID_VIDA":0.6210620403289795,"IDH":0.7394100427627563,"IDHD":0.6380208134651184,"LOW_DESIGU":13.71217918395996,"RANK_IDH":10,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.2300471067428589,"ADKI_INGRES":0.2083243578672409}},{"code":115,"name":"RÍO BAILA MONOS","values":{"RANK_IDHD":12,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.7195059061050415,"ID_VIDA":0.6016297340393066,"IDH":0.7234675288200378,"IDHD":0.637288510799408,"LOW_DESIGU":11.91193962097168,"RANK_IDH":13,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.1933367103338242,"ADKI_INGRES":0.166638121008873}},{"code":115,"name":"QUEBRADA HONDA","values":{"RANK_IDHD":13,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.7242528200149536,"ID_VIDA":0.6431191563606262,"IDH":0.7413529753684998,"IDHD":0.6285537481307983,"LOW_DESIGU":15.21531963348389,"RANK_IDH":9,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.2634080052375793,"ADKI_INGRES":0.2309086322784424}},{"code":115,"name":"LAGO GATÚN","values":{"RANK_IDHD":14,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.7384169697761536,"ID_VIDA":0.5664448142051697,"IDH":0.7152385711669922,"IDHD":0.6208015084266663,"LOW_DESIGU":13.20357513427734,"RANK_IDH":15,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.2117469757795334,"ADKI_INGRES":0.224048525094986}},{"code":115,"name":"RÍO PALENQUE II","values":{"RANK_IDHD":15,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.6997193098068237,"ID_VIDA":0.6101528406143188,"IDH":0.7201428413391113,"IDHD":0.6125648617744446,"LOW_DESIGU":14.93842220306396,"RANK_IDH":14,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.2584641575813293,"ADKI_INGRES":0.2226424366235733}},{"code":115,"name":"RÍO AGUAS CLARAS","values":{"RANK_IDHD":16,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.7583279609680176,"ID_VIDA":0.5471609830856323,"IDH":0.7133268117904663,"IDHD":0.6050744652748108,"LOW_DESIGU":15.17570114135742,"RANK_IDH":16,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.2685131132602692,"ADKI_INGRES":0.2085117250680923}},{"code":115,"name":"RÍO GATÚN","values":{"RANK_IDHD":17,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.7286822199821472,"ID_VIDA":0.5318332314491272,"IDH":0.6972722411155701,"IDHD":0.6003711223602295,"LOW_DESIGU":13.89717102050781,"RANK_IDH":19,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.2411750108003616,"ADKI_INGRES":0.186380535364151}},{"code":115,"name":"LAGO ALAJUELA","values":{"RANK_IDHD":18,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.7193746566772461,"ID_VIDA":0.5549117922782898,"IDH":0.7041916251182556,"IDHD":0.5958256721496582,"LOW_DESIGU":15.38870239257812,"RANK_IDH":17,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.2741873860359192,"ADKI_INGRES":0.2078522443771362}},{"code":115,"name":"RÍO SALAMANCA","values":{"RANK_IDHD":19,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.695283055305481,"ID_VIDA":0.5620343685150146,"IDH":0.6992073655128479,"IDHD":0.5945168137550354,"LOW_DESIGU":14.97274684906006,"RANK_IDH":18,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.2739647626876831,"ADKI_INGRES":0.1687904745340347}},{"code":115,"name":"RÍO CAÑITO","values":{"RANK_IDHD":20,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.647235631942749,"ID_VIDA":0.4873019158840179,"IDH":0.6510055065155029,"IDHD":0.5761399865150452,"LOW_DESIGU":11.4999828338623,"RANK_IDH":28,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.1848081648349762,"ADKI_INGRES":0.1571096181869507}},{"code":115,"name":"QUEBRADA GRANDE","values":{"RANK_IDHD":21,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.643774151802063,"ID_VIDA":0.5628150701522827,"IDH":0.6818113923072815,"IDHD":0.5746610164642334,"LOW_DESIGU":15.71554470062256,"RANK_IDH":21,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.2891909182071686,"ADKI_INGRES":0.1827616393566132}},{"code":115,"name":"RÍO CAÑO QUEBRADO","values":{"RANK_IDHD":22,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.6596681475639343,"ID_VIDA":0.5188438296318054,"IDH":0.6689883470535278,"IDHD":0.5662880539894104,"LOW_DESIGU":15.35158157348633,"RANK_IDH":24,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.2651666104793549,"ADKI_INGRES":0.2374001145362854}},{"code":115,"name":"RÍO PESCADO","values":{"RANK_IDHD":23,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.656437873840332,"ID_VIDA":0.5389984846115112,"IDH":0.6764331459999084,"IDHD":0.5638946294784546,"LOW_DESIGU":16.63704872131348,"RANK_IDH":23,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.3103928565979004,"ADKI_INGRES":0.1900846213102341}},{"code":115,"name":"RÍO LOS HULES","values":{"RANK_IDHD":24,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.6689735651016235,"ID_VIDA":0.4780810475349426,"IDH":0.6540355086326599,"IDHD":0.5597777962684631,"LOW_DESIGU":14.41171169281006,"RANK_IDH":26,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.2516637742519379,"ADKI_INGRES":0.1973824203014374}},{"code":105,"name":"PLATANAL Y LIMÓN","values":{"RANK_IDHD":25,"ID_SALUD":0.907076895236969,"ID_EDUCA":0.6343913078308105,"ID_VIDA":0.5156815648078918,"IDH":0.66700279712677,"IDHD":0.5485360026359558,"LOW_DESIGU":17.76106452941895,"RANK_IDH":25,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.3175018429756165,"ADKI_INGRES":0.2711284756660461}},{"code":115,"name":"QUEBRADA BONITA","values":{"RANK_IDHD":26,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.6665209531784058,"ID_VIDA":0.5450354814529419,"IDH":0.6824078559875488,"IDHD":0.5462549924850464,"LOW_DESIGU":19.95183181762695,"RANK_IDH":20,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.397197425365448,"ADKI_INGRES":0.1551574617624283}},{"code":115,"name":"RÍO CIRICITO","values":{"RANK_IDHD":27,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.6180849671363831,"ID_VIDA":0.4617812931537628,"IDH":0.6296888589859009,"IDHD":0.5418859124183655,"LOW_DESIGU":13.94386196136475,"RANK_IDH":33,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.2021923810243607,"ADKI_INGRES":0.3231704533100128}},{"code":115,"name":"RÍO TINAJONES","values":{"RANK_IDHD":28,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.6434988379478455,"ID_VIDA":0.4879352748394012,"IDH":0.6500316262245178,"IDHD":0.5408186316490173,"LOW_DESIGU":16.80118179321289,"RANK_IDH":29,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.3064670860767365,"ADKI_INGRES":0.2213084399700165}},{"code":105,"name":"CHIGUIRÍ Y ATRE","values":{"RANK_IDHD":29,"ID_SALUD":0.907076895236969,"ID_EDUCA":0.6344007849693298,"ID_VIDA":0.4353235065937042,"IDH":0.6303861141204834,"IDHD":0.5383965969085693,"LOW_DESIGU":14.59256744384766,"RANK_IDH":32,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.1693726032972336,"ADKI_INGRES":0.480536937713623}},{"code":115,"name":"RÍO LA PUENTE","values":{"RANK_IDHD":30,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.6745027303695679,"ID_VIDA":0.5368804931640625,"IDH":0.6816868782043457,"IDHD":0.5382288694381714,"LOW_DESIGU":21.0445613861084,"RANK_IDH":22,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.4340497851371765,"ADKI_INGRES":0.09452585130929947}},{"code":115,"name":"RÍO TRINIDAD","values":{"RANK_IDHD":31,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.6450545191764832,"ID_VIDA":0.455486536026001,"IDH":0.6358019113540649,"IDHD":0.5330998301506042,"LOW_DESIGU":16.15315628051758,"RANK_IDH":31,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.2839830219745636,"ADKI_INGRES":0.2443234473466873}},{"code":105,"name":"TOABRÉ","values":{"RANK_IDHD":32,"ID_SALUD":0.907076895236969,"ID_EDUCA":0.6273847222328186,"ID_VIDA":0.4337738454341888,"IDH":0.6273074746131897,"IDHD":0.5309053063392639,"LOW_DESIGU":15.36760997772217,"RANK_IDH":34,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.2417375594377518,"ADKI_INGRES":0.3211355209350586}},{"code":115,"name":"QUEBRADA DEL MEDIO","values":{"RANK_IDHD":33,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.6846100687980652,"ID_VIDA":0.463352233171463,"IDH":0.6522529125213623,"IDHD":0.5245051980018616,"LOW_DESIGU":19.58561134338379,"RANK_IDH":27,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.3687334656715393,"ADKI_INGRES":0.2427837550640106}},{"code":105,"name":"SAN MIGUEL","values":{"RANK_IDHD":34,"ID_SALUD":0.907076895236969,"ID_EDUCA":0.6159815788269043,"ID_VIDA":0.3789535164833069,"IDH":0.5960269570350647,"IDHD":0.5170570015907288,"LOW_DESIGU":13.24939346313477,"RANK_IDH":38,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.1427649110555649,"ADKI_INGRES":0.443278431892395}},{"code":115,"name":"RÍO CIRI GRANDE","values":{"RANK_IDHD":35,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.6284745335578918,"ID_VIDA":0.4257622361183167,"IDH":0.6162866353988647,"IDHD":0.5121744871139526,"LOW_DESIGU":16.89346122741699,"RANK_IDH":36,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.2850371599197388,"ADKI_INGRES":0.3102348446846008}},{"code":105,"name":"CASCAJAL","values":{"RANK_IDHD":36,"ID_SALUD":0.907076895236969,"ID_EDUCA":0.5825669765472412,"ID_VIDA":0.4543356001377106,"IDH":0.6215206980705261,"IDHD":0.5025898814201355,"LOW_DESIGU":19.13545608520508,"RANK_IDH":35,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.3406611084938049,"ADKI_INGRES":0.3129545450210571}},{"code":111,"name":"URACILLO","values":{"RANK_IDHD":37,"ID_SALUD":0.8933846354484558,"ID_EDUCA":0.598526120185852,"ID_VIDA":0.3341951072216034,"IDH":0.5632578134536743,"IDHD":0.4969637393951416,"LOW_DESIGU":11.76975631713867,"RANK_IDH":45,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.1174739077687263,"ADKI_INGRES":0.3894829750061035}},{"code":105,"name":"TULÚ","values":{"RANK_IDHD":38,"ID_SALUD":0.907076895236969,"ID_EDUCA":0.5732830762863159,"ID_VIDA":0.3635583817958832,"IDH":0.5739346742630005,"IDHD":0.4877175390720367,"LOW_DESIGU":15.02211666107178,"RANK_IDH":41,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.2151427865028381,"ADKI_INGRES":0.377882182598114}},{"code":111,"name":"TERIA","values":{"RANK_IDHD":39,"ID_SALUD":0.8933846354484558,"ID_EDUCA":0.5987451672554016,"ID_VIDA":0.3908267021179199,"IDH":0.5935011506080627,"IDHD":0.4820221066474915,"LOW_DESIGU":18.78329086303711,"RANK_IDH":40,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.328769862651825,"ADKI_INGRES":0.3254404366016388}},{"code":111,"name":"INDIO","values":{"RANK_IDHD":40,"ID_SALUD":0.8933846354484558,"ID_EDUCA":0.5971215963363647,"ID_VIDA":0.3428385555744171,"IDH":0.5676277875900269,"IDHD":0.4782639443874359,"LOW_DESIGU":15.74338722229004,"RANK_IDH":42,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.2106515914201736,"ADKI_INGRES":0.4555475115776062}},{"code":105,"name":"SAN JUAN","values":{"RANK_IDHD":41,"ID_SALUD":0.907076895236969,"ID_EDUCA":0.5740103125572205,"ID_VIDA":0.4974419474601746,"IDH":0.6374342441558838,"IDHD":0.473407119512558,"LOW_DESIGU":25.73239898681641,"RANK_IDH":30,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.4497550129890442,"ADKI_INGRES":0.4985121190547943}},{"code":109,"name":"RIECITO","values":{"RANK_IDHD":42,"ID_SALUD":0.9121538400650024,"ID_EDUCA":0.5685530304908752,"ID_VIDA":0.3112382590770721,"IDH":0.5444742441177368,"IDHD":0.4586372971534729,"LOW_DESIGU":15.76510715484619,"RANK_IDH":47,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.2613857388496399,"ADKI_INGRES":0.2896623015403748}},{"code":105,"name":"U","values":{"RANK_IDHD":43,"ID_SALUD":0.907076895236969,"ID_EDUCA":0.5691027045249939,"ID_VIDA":0.314448356628418,"IDH":0.5454999208450317,"IDHD":0.4567232131958008,"LOW_DESIGU":16.27437591552734,"RANK_IDH":46,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.2335511147975922,"ADKI_INGRES":0.4298104345798492}},{"code":109,"name":"CAÑO SUCIO","values":{"RANK_IDHD":44,"ID_SALUD":0.9121538400650024,"ID_EDUCA":0.5625252723693848,"ID_VIDA":0.2896345853805542,"IDH":0.5296880602836609,"IDHD":0.4498202502727509,"LOW_DESIGU":15.07827281951904,"RANK_IDH":49,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.234299898147583,"ADKI_INGRES":0.3199030160903931}},{"code":115,"name":"RÍO BOQUERÓN","values":{"RANK_IDHD":45,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.6249244213104248,"ID_VIDA":0.3831559419631958,"IDH":0.5938801765441895,"IDHD":0.4216080009937286,"LOW_DESIGU":29.00790214538574,"RANK_IDH":39,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.5664368867874146,"ADKI_INGRES":0.2379517257213593}},{"code":115,"name":"QUEBRADA ANCHA","values":{"RANK_IDHD":46,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.4649350643157959,"ID_VIDA":0.4482996463775635,"IDH":0.5670456886291504,"IDHD":0.4185359477996826,"LOW_DESIGU":26.19008445739746,"RANK_IDH":43,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.4728004038333893,"ADKI_INGRES":0.4395908117294312}},{"code":115,"name":"RÍO CHAGRES","values":{"RANK_IDHD":47,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.6085822582244873,"ID_VIDA":0.4120433032512665,"IDH":0.6030942797660828,"IDHD":0.4174282848834991,"LOW_DESIGU":30.78556632995605,"RANK_IDH":37,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.5301089286804199,"ADKI_INGRES":0.623691976070404}},{"code":115,"name":"RÍO PEQUENÍ","values":{"RANK_IDHD":48,"ID_SALUD":0.8747692108154297,"ID_EDUCA":0.6141143441200256,"ID_VIDA":0.3357615172863007,"IDH":0.5650122761726379,"IDHD":0.4052856862545013,"LOW_DESIGU":28.26957893371582,"RANK_IDH":44,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.5108368396759033,"ADKI_INGRES":0.4661451578140259}},{"code":105,"name":"COCLÉ DEL NORTE","values":{"RANK_IDHD":49,"ID_SALUD":0.907076895236969,"ID_EDUCA":0.5161815881729126,"ID_VIDA":0.3250101208686829,"IDH":0.53388512134552,"IDHD":0.402225136756897,"LOW_DESIGU":24.66073226928711,"RANK_IDH":48,"ATKI_SALUD":0.07000000029802322,"ADKI_EDUCA":0.4543775320053101,"ADKI_INGRES":0.3718074560165405}}]}</script>
@@ -212,7 +197,7 @@ function drawBars(target, rows, maximum) {
     track.append(bar);item.append(heading,track);return item;
   }) : [make('li','Sin datos para la selección actual.','note')]));
 }
-function renderSummary() {
+function renderDashboard() {
   const metric=el('metric').value,spec=fields()[metric];
   const values=ranked.map(unit=>unit.values[metric]);
   const min=values.length ? Math.min(...values) : 0,max=values.length ? Math.max(...values) : 0;
@@ -231,121 +216,6 @@ function renderSummary() {
     ]);
   }
   drawBars(el('distributionChart'),groups,groups.length ? Math.max(...groups.map(row=>row[2])) : 0);
-}
-const dashboardTabs=['summary','scatter','shifts'];
-let dashboardTab='summary';
-function setDashboardTab(tab, focus=false) {
-  dashboardTab=tab;
-  for(const id of dashboardTabs) {
-    el('tab-'+id).setAttribute('aria-selected',String(id===tab));
-    el('tab-'+id).tabIndex=id===tab ? 0 : -1;
-    el('panel-'+id).hidden=id!==tab;
-  }
-  renderDashboard();
-  if(focus) el('tab-'+tab).focus();
-}
-for(const [i,tab] of dashboardTabs.entries()) {
-  const button=el('tab-'+tab);
-  button.addEventListener('click',()=>setDashboardTab(tab));
-  button.addEventListener('keydown',event=>{
-    const position={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2}[event.key];
-    if(position===undefined) return;
-    event.preventDefault();setDashboardTab(dashboardTabs[position],true);
-  });
-}
-function analyticalUnits() {
-  const code=Number(el('basin').value),query=normalize(el('search').value);
-  return [...byKey.sub.values()].filter(unit=>(!code || unit.code===code) &&
-    (!query || normalize(unit.name+' '+unit.basin).includes(query)));
-}
-function goToSubcuenca(unit,metric) {
-  el('dashboard').close();
-  if(scope()!=='sub') {el('level').value='sub';setMetrics();}
-  el('metric').value=metric;
-  selection=unit.key;
-  render();
-  choose(unit,true,true);
-}
-function svgNode(tag,attributes={},text) {
-  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
-  for(const [key,value] of Object.entries(attributes)) node.setAttribute(key,value);
-  if(text!==undefined) node.textContent=text;
-  return node;
-}
-function chartSvg(target,width,height,label,rows) {
-  if(!rows.length) {
-    target.replaceChildren(make('p','Sin subcuencas con datos para este análisis.','note'));
-    return null;
-  }
-  const svg=svgNode('svg',{viewBox:'0 0 '+width+' '+height,class:'analysis-chart',role:'group','aria-label':label});
-  target.replaceChildren(svg);
-  return svg;
-}
-function plotText(svg,x,y,label,extra={}) {svg.append(svgNode('text',{x,y,'text-anchor':'middle',...extra},label));}
-function plotLine(svg,x1,y1,x2,y2,extra={}) {svg.append(svgNode('line',{x1,y1,x2,y2,...extra}));}
-function renderScatter(units) {
-  const rows=units.filter(u=>Number.isFinite(u.values.IDH) && Number.isFinite(u.values.LOW_DESIGU));
-  const svg=chartSvg(el('scatterChart'),660,342,'IDH frente a pérdida por desigualdad',rows);
-  if(!svg) return;
-  const x=v=>70+v*558;
-  const maxLoss=Math.max(5,Math.ceil(Math.max(...rows.map(u=>u.values.LOW_DESIGU))/5)*5);
-  const y=v=>274-v/maxLoss*236;
-  for(let i=0;i<=5;i++) {
-    const gx=x(i/5);plotLine(svg,gx,38,gx,274,{class:'gridline'});plotText(svg,gx,294,formatNumber(1).format(i/5));
-  }
-  for(let value=0;value<=maxLoss;value+=5) {
-    const gy=y(value);plotLine(svg,70,gy,628,gy,{class:'gridline'});plotText(svg,59,gy+4,value+' %',{'text-anchor':'end'});
-  }
-  plotLine(svg,70,38,70,274,{class:'axis'});plotLine(svg,70,274,628,274,{class:'axis'});
-  plotText(svg,349,326,'Índice de Desarrollo Humano (IDH)');
-  plotText(svg,70,19,'Pérdida por desigualdad (%)',{'text-anchor':'start'});
-  for(const u of rows) {
-    const label=u.name+' · IDH '+format(u.values.IDH,subMetrics.IDH)+' · pérdida '+format(u.values.LOW_DESIGU,subMetrics.LOW_DESIGU);
-    const dot=svgNode('circle',{cx:x(u.values.IDH),cy:y(u.values.LOW_DESIGU),r:6,fill:'#00787b','fill-opacity':.85,
-      stroke:'white','stroke-width':1.2,tabindex:0,role:'button','aria-label':label});
-    dot.append(svgNode('title',{},label));
-    dot.addEventListener('click',()=>goToSubcuenca(u,'LOW_DESIGU'));
-    dot.addEventListener('keydown',event=>{
-      if(event.key==='Enter' || event.key===' ') {event.preventDefault();goToSubcuenca(u,'LOW_DESIGU');}
-    });
-    svg.append(dot);
-  }
-}
-function renderShifts(units) {
-  const rows=units.filter(u=>Number.isFinite(u.values.RANK_IDH) && Number.isFinite(u.values.RANK_IDHD))
-    .map(unit=>({unit,before:unit.values.RANK_IDH,after:unit.values.RANK_IDHD,delta:unit.values.RANK_IDH-unit.values.RANK_IDHD}))
-    .sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta) || a.before-b.before);
-  const svg=chartSvg(el('slopeChart'),360,418,'Cambio del puesto de IDH a IDHD',rows);
-  const list=el('rankChanges');list.replaceChildren();
-  if(!svg) return;
-  const max=Math.max(...[...byKey.sub.values()].map(u=>Math.max(u.values.RANK_IDH||0,u.values.RANK_IDHD||0)),2);
-  const y=rank=>46+(rank-1)/(max-1)*338;
-  for(const x of [79,281]) plotLine(svg,x,46,x,384,{class:'axis'});
-  plotText(svg,79,22,'Puesto IDH');plotText(svg,281,22,'Puesto IDHD');
-  for(const rank of [1,10,20,30,40,max].filter((n,i,a)=>n<=max && a.indexOf(n)===i)) {
-    plotText(svg,66,y(rank)+4,rank,{'text-anchor':'end'});
-    plotText(svg,294,y(rank)+4,rank,{'text-anchor':'start'});
-  }
-  for(const row of rows) {
-    const color=row.delta>0 ? '#007d72' : row.delta<0 ? '#af4a3c' : '#7a8d9a';
-    const line=svgNode('line',{x1:79,y1:y(row.before),x2:281,y2:y(row.after),stroke:color,'stroke-width':1.5,opacity:.6});
-    line.append(svgNode('title',{},row.unit.name+': '+row.before+' → '+row.after));
-    svg.append(line);
-    const item=make('li'),button=make('button');
-    button.type='button';
-    button.append(make('span',row.unit.name),make('span',row.before+' → '+row.after),
-      make('strong',row.delta>0 ? '+'+row.delta : String(row.delta),row.delta>0 ? 'gain' : row.delta<0 ? 'loss' : ''));
-    button.addEventListener('focus',()=>{line.setAttribute('stroke-width','4');line.setAttribute('opacity','1');});
-    button.addEventListener('blur',()=>{line.setAttribute('stroke-width','1.5');line.setAttribute('opacity','.6');});
-    button.addEventListener('click',()=>goToSubcuenca(row.unit,'RANK_IDHD'));
-    item.append(button);list.append(item);
-  }
-}
-function renderDashboard() {
-  if(dashboardTab==='summary') {renderSummary();return;}
-  const units=analyticalUnits();
-  el('dashboardNote').textContent='Análisis por subcuenca · '+units.length+' en la selección actual';
-  if(dashboardTab==='scatter') renderScatter(units); else renderShifts(units);
 }
 function exportRows() {
   const metrics=Object.entries(fields());
