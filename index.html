@@ -16,6 +16,7 @@ dialog{width:min(850px,calc(100% - 24px));max-height:90vh;border:1px solid var(-
 @media(max-width:600px){.plots{grid-template-columns:1fr}.toolbar{width:100%}}
 #totalsButton{border-color:var(--teal);color:var(--teal)}.totals-table-wrap{overflow:auto;margin-top:12px}.totals-table{border-collapse:collapse;width:100%;font-size:.88rem}.totals-table th,.totals-table td{padding:9px 8px;border-bottom:1px solid var(--line)}.totals-table th[scope=row]{text-align:left;font-weight:600}.totals-table td{text-align:right;white-space:nowrap}.totals-table th:last-child,.totals-table td:last-child{background:#e6f4f1;font-weight:700}
 @media(max-width:600px){.totals-table{font-size:.75rem}.totals-table th,.totals-table td{padding:6px 4px}.totals-table th[scope=row]{overflow-wrap:anywhere}}
+.totals-info{margin-top:10px}.totals-info summary{display:list-item;width:fit-content;padding:7px 10px;min-height:42px;border:1px solid var(--teal);border-radius:7px;color:var(--teal);font-weight:650;cursor:pointer;list-style-position:inside}.totals-info-content{margin-top:8px;padding:10px 12px;background:#f2f7f7;border-radius:8px;font-size:.86rem}.totals-info-content p+p{margin-top:7px}
 </style>
 </head>
 <body>
@@ -58,10 +59,17 @@ dialog{width:min(850px,calc(100% - 24px));max-height:90vh;border:1px solid var(-
 </section>
 </dialog>
 <dialog id="totalsDialog" aria-labelledby="totalsTitle">
-<div class="dialog-head"><div><h2 id="totalsTitle">Totales de población y privaciones</h2>
-<p class="note">Censo 2023 (INEC) · Hoja Cuenca de mapa_privaciones.xlsx</p></div>
+<div class="dialog-head"><div><h2 id="totalsTitle">Totales de población y privaciones</h2></div>
 <form method="dialog"><button class="action">Cerrar</button></form></div>
-<p class="note">Cada porcentaje de privación se calcula sobre la población en pobreza multidimensional de su región (k = 33 %).</p>
+<details class="totals-info">
+<summary>Cómo se calculan los porcentajes</summary>
+<div class="totals-info-content">
+<p><strong>Por región.</strong> Para cada indicador, se divide la cantidad de personas en pobreza multidimensional que presentan esa privación entre el total de personas en pobreza multidimensional de la región (k = 33 %). El resultado se multiplica por 100.</p>
+<p><strong>Total CHCP.</strong> Se pondera el porcentaje de cada región por su población en pobreza multidimensional. Se suman los productos y se divide entre la población en pobreza multidimensional de toda la CHCP.</p>
+<p><strong>Ejemplo: manejo inadecuado de basura.</strong> <span id="totalsExample"></span></p>
+<p class="note">La tabla muestra los totales de la hoja Cuenca del Excel. Los porcentajes visibles se redondean a un decimal.</p>
+</div>
+</details>
 <div class="totals-table-wrap"><table class="totals-table" aria-label="Totales por región y total CHCP"><thead id="totalsHead"></thead><tbody id="totalsBody"></tbody></table></div>
 </dialog>
 </main>
@@ -311,6 +319,11 @@ el('totalsButton').addEventListener('click',()=>{
     for(const region of workbook.regions) row.append(make('td',format(region.values[id],spec)));
     return row;
   }));
+  const [west,east,total]=workbook.regions.map(region=>region.values);
+  const people=formatNumber(0),rate=formatNumber(4);
+  el('totalsExample').textContent='[('+rate.format(west.INAD_BASUR)+' % × '+people.format(west.POB_MULT)
+    +') + ('+rate.format(east.INAD_BASUR)+' % × '+people.format(east.POB_MULT)+')] ÷ '
+    +people.format(total.POB_MULT)+' ≈ '+format(total.INAD_BASUR,deprivationMetrics.INAD_BASUR)+'.';
   el('totalsDialog').showModal();
 });
 el('dashboardButton').addEventListener('click',()=>{renderDashboard();el('dashboard').showModal();});
